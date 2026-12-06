@@ -1,7 +1,7 @@
 /**
  * retrieval-gate.ts — Cheap, fast gate that decides whether the current turn needs memory retrieval.
  * 
- * Uses a configurable cheap model (TAU_GATE_MODEL env, default gpt-4o-mini).
+ * Uses a configurable cheap model (ROOK_GATE_MODEL env, default gpt-4o-mini).
  * Returns "skip" or "retrieve" + search query. When "skip", no FTS5 query runs.
  * This prevents irrelevant facts from biasing pure math / generic questions.
  */
@@ -27,9 +27,9 @@ export class RetrievalGate {
     private gateClient: ModelClient;
 
     constructor() {
-        // TAU_GATE_MODEL only applies when the active provider is OpenAI — otherwise the
+        // ROOK_GATE_MODEL only applies when the active provider is OpenAI — otherwise the
         // provider's own default model is used, since a raw OpenAI model id would be invalid elsewhere.
-        this.gateClient = resolveModelClient(process.env.TAU_GATE_MODEL);
+        this.gateClient = resolveModelClient(process.env.ROOK_GATE_MODEL);
     }
 
     /**

@@ -2,7 +2,7 @@
  * create-skill.ts — Tool for creating repeatable workflow skills.
  * 
  * When the user teaches the agent a repeatable process, the agent
- * calls this tool to persist it as a .tau/skills/<name>/SKILL.md.
+ * calls this tool to persist it as a .rook/skills/<name>/SKILL.md.
  */
 
 import { Type } from "typebox";

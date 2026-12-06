@@ -6,7 +6,7 @@
  * work against the Messages API requires every request to claim to be
  * "Claude Code, Anthropic's official CLI" — spoofing a different Anthropic
  * product's identity to get access a third-party tool isn't meant to have.
- * That's documented to get real accounts banned, so taucode doesn't do it.
+ * That's documented to get real accounts banned, so rook doesn't do it.
  */
 
 import type { ModelClient, Message, Tool, AssistantMessage, ToolCall } from "../model-client.ts";
@@ -67,7 +67,7 @@ function toAnthropicMessages(messages: Message[]): AnthropicMessage[] {
     return result;
 }
 
-/** A real Anthropic developer API key — from the auth store (pasted via `taucode auth`) or ANTHROPIC_API_KEY. */
+/** A real Anthropic developer API key — from the auth store (pasted via `rook auth`) or ANTHROPIC_API_KEY. */
 export function resolveClaudeApiKey(): string {
     const cred = getCredential("claude");
     if (cred?.type === "api_key") return cred.api_key;
@@ -75,7 +75,7 @@ export function resolveClaudeApiKey(): string {
     const envKey = process.env.ANTHROPIC_API_KEY;
     if (envKey) return envKey;
 
-    throw new Error("No Anthropic API key found. Run `taucode auth` and paste one, or set ANTHROPIC_API_KEY.");
+    throw new Error("No Anthropic API key found. Run `rook auth` and paste one, or set ANTHROPIC_API_KEY.");
 }
 
 export class ClaudeClient implements ModelClient {

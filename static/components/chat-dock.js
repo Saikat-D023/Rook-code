@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Approval Gate logic
     function requestApproval(actionDescription) {
         return new Promise((resolve) => {
-            modalMsg.textContent = `Tau-Code wants to execute: ${actionDescription}`;
+            modalMsg.textContent = `Rook wants to execute: ${actionDescription}`;
             modal.classList.remove('hidden');
             approvalResolve = resolve;
         });

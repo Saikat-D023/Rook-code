@@ -1,10 +1,10 @@
 /**
- * cli/auth.ts — First-run / `taucode auth` provider picker.
+ * cli/auth.ts — First-run / `rook auth` provider picker.
  *
  * OpenAI: triggers a real browser OAuth login against ChatGPT/Codex's own
  * login flow. Claude: prompts for a pasted Anthropic developer API key
  * instead — see docs/adr/0003 for why subscription OAuth was dropped for
- * Claude specifically. Control always returns to the taucode CLI; taucode is
+ * Claude specifically. Control always returns to the rook CLI; rook is
  * the single agent shell, providers are swapped-in backends behind ModelClient.
  */
 
@@ -26,7 +26,7 @@ async function login(provider: ProviderId, rl: readline.Interface): Promise<void
     setActiveProvider(provider);
 }
 
-/** Runs the interactive provider picker. Used by `taucode auth` and on first run. */
+/** Runs the interactive provider picker. Used by `rook auth` and on first run. */
 export async function runAuthFlow(): Promise<void> {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     try {

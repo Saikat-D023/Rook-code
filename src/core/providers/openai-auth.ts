@@ -44,8 +44,8 @@ function waitForCallback(): Promise<string> {
 
             res.writeHead(200, { "Content-Type": "text/html" });
             res.end(error
-                ? `<h1>taucode login failed</h1><p>${error}</p>You can close this tab.`
-                : `<h1>taucode is logged in</h1>You can close this tab and return to the terminal.`);
+                ? `<h1>rook login failed</h1><p>${error}</p>You can close this tab.`
+                : `<h1>rook is logged in</h1>You can close this tab and return to the terminal.`);
 
             server.close();
             if (error) reject(new Error(`OAuth error: ${error}`));
@@ -123,7 +123,7 @@ export function resolveOpenAIApiKey(): string {
     if (envKey) return envKey;
 
     if (cred?.type === "oauth") {
-        throw new Error("OpenAI login has expired. Run `taucode auth` to log in again.");
+        throw new Error("OpenAI login has expired. Run `rook auth` to log in again.");
     }
-    throw new Error("No OpenAI credentials found. Run `taucode auth` to log in, or set OPENAI_API_KEY.");
+    throw new Error("No OpenAI credentials found. Run `rook auth` to log in, or set OPENAI_API_KEY.");
 }

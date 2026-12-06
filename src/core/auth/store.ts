@@ -1,13 +1,14 @@
 /**
  * auth/store.ts — Global, user-scoped credential store.
  *
- * Lives at ~/.taucode/auth.json, shared across every project on the machine.
- * Deliberately separate from .tau/ (project-scoped memory) — see CONTEXT.md: Auth vs Session.
+ * Lives at ~/.rook/auth.json, shared across every project on the machine.
+ * Deliberately separate from .rook/ (project-scoped memory) — see CONTEXT.md: Auth vs Session.
  */
 
 import * as fs from "node:fs";
 import * as path from "node:path";
 import * as os from "node:os";
+import "../rook-dir.ts"; // runs the one-time ~/.taucode → ~/.rook migration before the login is read
 
 export type ProviderId = "openai" | "claude";
 
@@ -30,7 +31,7 @@ interface AuthFile {
     providers: Partial<Record<ProviderId, Credential>>;
 }
 
-const AUTH_DIR = path.join(os.homedir(), ".taucode");
+const AUTH_DIR = path.join(os.homedir(), ".rook");
 const AUTH_PATH = path.join(AUTH_DIR, "auth.json");
 
 function readAuthFile(): AuthFile {

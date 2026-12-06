@@ -1,12 +1,12 @@
 /**
- * mirror.ts — Regenerates .tau/MEMORY.md from state.db after every turn.
+ * mirror.ts — Regenerates .rook/MEMORY.md from state.db after every turn.
  * 
  * This file is for the human. The agent still queries state.db directly.
  * Structured as markdown with Semantic Facts and Recent Episodes sections.
  */
 
 import { db } from "./schema.ts";
-import { MEMORY_MD_PATH } from "../tau-dir.ts";
+import { MEMORY_MD_PATH } from "../rook-dir.ts";
 import * as fs from "node:fs/promises";
 
 export async function regenerateMemoryMd(): Promise<void> {

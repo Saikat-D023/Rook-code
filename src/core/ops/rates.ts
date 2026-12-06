@@ -1,11 +1,11 @@
 /**
  * rates.ts — Per-model rate card for cost estimation.
  * 
- * Prices are in USD per 1M tokens. Loaded from .tau/rates.json.
+ * Prices are in USD per 1M tokens. Loaded from .rook/rates.json.
  * Falls back to built-in defaults if the file doesn't exist.
  */
 
-import { RATES_PATH } from "../tau-dir.ts";
+import { RATES_PATH } from "../rook-dir.ts";
 import * as fs from "node:fs";
 
 interface RateEntry {

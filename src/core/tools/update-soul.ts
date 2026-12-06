@@ -1,5 +1,5 @@
 /**
- * update-soul.ts — Tool for saving standing preferences to .tau/SOUL.md.
+ * update-soul.ts — Tool for saving standing preferences to .rook/SOUL.md.
  * 
  * The agent calls this when the user expresses a lasting preference
  * (e.g., "I prefer morning meetings", "Always use TypeScript").
@@ -7,7 +7,7 @@
 
 import { Type } from "typebox";
 import type { Tool } from "../model-client.ts";
-import { SOUL_PATH } from "../tau-dir.ts";
+import { SOUL_PATH } from "../rook-dir.ts";
 import * as fs from "node:fs/promises";
 
 export const updateSoulToolDefinition: Tool = {

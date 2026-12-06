@@ -136,7 +136,7 @@ window.Tabs = window.Tabs || {};
     }
 
     function renderProviders(providers) {
-        if (!providers.length) return '<div class="empty-note">No provider connected — run <span class="mono">taucode auth</span>.</div>';
+        if (!providers.length) return '<div class="empty-note">No provider connected — run <span class="mono">rook auth</span>.</div>';
         const maxCalls = Math.max(1, ...providers.map(p => p.calls));
         return providers.map(p => `
             <div class="provider-block">
@@ -160,7 +160,7 @@ window.Tabs = window.Tabs || {};
         if (!episodes.length) return '<div class="empty-note">No Episodes consolidated yet.</div>';
         return `<div class="episode-grid">${episodes.slice(0, 4).map(ep => `
             <div class="episode-tile">
-                <div class="episode-icon">τ</div>
+                <div class="episode-icon"><svg viewBox="0 0 64 64" width="14" height="14" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 6H22V12H28V6H36V12H42V6H50V21.5Q50 24 47.5 24H16.5Q14 24 14 21.5Z"/><rect x="18" y="24" width="28" height="6" rx="3"/><path d="M22.5 30Q21.5 42 18.5 50H45.5Q42.5 42 41.5 30"/><rect x="15" y="50" width="34" height="5" rx="2.5"/><rect x="11" y="55" width="42" height="5.5" rx="2.75"/></svg></div>
                 <div class="episode-body">
                     <div class="episode-summary">${escapeHtml(ep.summary)}</div>
                     <div class="episode-meta">${escapeHtml(ep.date)}</div>

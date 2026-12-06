@@ -1,5 +1,5 @@
 import type { Tool, ToolCall } from "./model-client.ts";
-import { LocalOperations } from "./operations.ts";
+import { LocalOperations, type Operations } from "./operations.ts";
 import { readToolDefinition, readToolHandler } from "./tools/read.ts";
 import { writeToolDefinition, writeToolHandler } from "./tools/write.ts";
 import { editToolDefinition, editToolHandler } from "./tools/edit.ts";
@@ -11,13 +11,15 @@ import { searchWebToolDefinition, searchWebToolHandler } from "./tools/search-we
 import { CliPermissionGate, requiresConfirmation, type PermissionGate } from "./permission-gate.ts";
 
 export class ToolDispatcher {
-    // Operations are scoped to the directory taucode was launched from — your project,
-    // not an arbitrary subfolder, and not the rest of the filesystem. See CONTEXT.md: Operations.
-    private operations = new LocalOperations(process.cwd());
+    // Operations are scoped to the directory rook was launched from — your project,
+    // not an arbitrary subfolder, and not the rest of the filesystem. They run locally or in a
+    // sandbox depending on ROOK_SANDBOX. See CONTEXT.md: Operations, and ADR 0004.
+    private operations: Operations;
     private gate: PermissionGate;
 
-    constructor(gate: PermissionGate = new CliPermissionGate()) {
+    constructor(gate: PermissionGate = new CliPermissionGate(), operations: Operations = new LocalOperations(process.cwd())) {
         this.gate = gate;
+        this.operations = operations;
     }
 
     public getPermissionGate(): PermissionGate {
@@ -52,8 +54,8 @@ export class ToolDispatcher {
                 default:
                     throw new Error(`Unknown tool: ${toolCall.name}`);
             }
-        } catch (error: any) {
-            return `Error executing tool: ${error.message}`;
+        } catch (error) {
+            return `Error executing tool: ${error instanceof Error ? error.message : String(error)}`;
         }
     }
 }

@@ -1,7 +1,7 @@
 /**
  * providers/registry.ts — The provider picker's source of truth.
  *
- * Each Provider is a backend behind ModelClient (see CONTEXT.md). taucode is
+ * Each Provider is a backend behind ModelClient (see CONTEXT.md). Rook is
  * the single agent shell; providers are swapped in, never a separate CLI.
  */
 

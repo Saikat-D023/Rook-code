@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Sidebar footer: version + active provider.
     Promise.all([window.API.ops(), window.API.providers()]).then(([ops, providers]) => {
         const active = providers.find(p => p.active);
-        const version = ops.releaseGate === 'vunknown' ? 'tau' : ops.releaseGate;
+        const version = ops.releaseGate === 'vunknown' ? 'rook' : ops.releaseGate;
         document.getElementById('sidebar-meta').textContent =
             `${version}${active ? ' · ' + active.label.toLowerCase() : ''}`;
     }).catch(() => {});

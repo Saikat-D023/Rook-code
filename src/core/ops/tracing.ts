@@ -1,11 +1,11 @@
 /**
  * tracing.ts — Per-day JSONL tracer for turn-level observability.
  * 
- * Each turn produces a sequence of events written to .tau/traces/YYYY-MM-DD.jsonl.
+ * Each turn produces a sequence of events written to .rook/traces/YYYY-MM-DD.jsonl.
  * Events include: turn_start, gate_decision, llm_call, tool_call, tool_result, turn_end.
  */
 
-import { TRACES_DIR } from "../tau-dir.ts";
+import { TRACES_DIR } from "../rook-dir.ts";
 import * as path from "node:path";
 import * as fs from "node:fs";
 

@@ -1,4 +1,4 @@
-# taucode
+# Rook
 
 A coding agent (writes/edits/runs code via local tools) whose headline differentiator is persistent, project-scoped memory. Distributed as a CLI + local dashboard that engineers run against their own model provider account — not a hosted product.
 
@@ -9,20 +9,28 @@ A model backend behind the `ModelClient` interface (Claude, Codex/OpenAI). Each 
 _Avoid_: Model, backend, vendor
 
 **ModelClient**:
-The interface every provider implements (`complete(messages, tools)`). taucode is the single agent shell; providers are swapped-in implementations behind it, never a separate CLI taucode shells out to.
+The interface every provider implements (`complete(messages, tools)`). Rook is the single agent shell; providers are swapped-in implementations behind it, never a separate CLI Rook shells out to.
 _Avoid_: LLM client, API wrapper
 
 **Auth**:
-The global, user-scoped credential (e.g. `~/.taucode/auth.json`) for a provider — either an OAuth token (OpenAI, via browser login) or a pasted/env-var API key (both providers). Shared across every project on the machine.
+The global, user-scoped credential (e.g. `~/.rook/auth.json`) for a provider — either an OAuth token (OpenAI, via browser login) or a pasted/env-var API key (both providers). Shared across every project on the machine.
 _Avoid_: Session, credentials (session already means something else — see below)
 
 **Session**:
-One project-scoped conversation thread, stored in `.tau/session.sqlite` with branching (each turn points at a parent turn). Scoped to the project directory, not the user — distinct from Auth.
+One project-scoped conversation thread, stored in `.rook/session.sqlite` with branching (each turn points at a parent turn). Scoped to the project directory, not the user — distinct from Auth.
 _Avoid_: Chat, thread, conversation
 
 **Operations**:
-The local-execution interface (`readFile`/`writeFile`/`editFile`/`executeBash`) that tools run through. Runs directly on the user's machine — no sandbox, no isolation.
-_Avoid_: Sandbox, adapter (there is only one implementation now; "adapter" implied a choice of backends that no longer exists)
+The interface (`readFile`/`writeFile`/`editFile`/`executeBash`) that tools run through. There are two implementations: `LocalOperations`, which runs directly on the user's machine, and `SandboxOperations`, which runs inside a Sandbox. `ROOK_SANDBOX` picks between them (see docs/adr/0004).
+_Avoid_: Adapter, backend
+
+**Sandbox**:
+An isolated environment, provided through Sandcastle, where Operations run for one session. It can be native (seatbelt on macOS, bubblewrap on Linux), a container (docker or podman), or cloud (Daytona, E2B, Modal, Vercel or Sprites, billed to the user). A sandboxed session works on its own git branch, `rook/<session-id>`.
+_Avoid_: Container (only some providers are containers), VM
+
+**Trial**:
+One isolated run of an eval Task: a fresh temp workdir, one agent turn, then grading. Several trials of the same task give pass@k (at least one succeeds) and pass^k (all succeed).
+_Avoid_: Test run, attempt
 
 **Permission Gate**:
 The confirmation step in front of every non-read Operation (`writeFile`, `editFile`, `executeBash`, memory writes) — the user approves before it executes. `read` is exempt.
@@ -45,9 +53,9 @@ The per-turn decision of whether to query Facts at all, and with what search que
 _Avoid_: RAG, memory search
 
 **Soul**:
-The project's standing persona/preferences, stored in `.tau/SOUL.md`, injected into every turn's system context.
+The project's standing persona/preferences, stored in `.rook/SOUL.md`, injected into every turn's system context.
 _Avoid_: System prompt, persona file
 
 **Triage Graph**:
-The opt-in (`TAU_GRAPH_WORKFLOWS=1`) DAG that classifies a message before the main loop runs, routing greetings to a quick reply and everything else to the full agent loop. Falls open to the plain loop on any error.
+The opt-in (`ROOK_GRAPH_WORKFLOWS=1`) DAG that classifies a message before the main loop runs, routing greetings to a quick reply and everything else to the full agent loop. Falls open to the plain loop on any error.
 _Avoid_: Workflow, pipeline (Graph Workflow is the general engine; Triage Graph is the one instance of it that ships)

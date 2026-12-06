@@ -1,9 +1,9 @@
 import { Database } from 'bun:sqlite';
 import * as fs from 'node:fs';
-import { TAU_DIR, STATE_DB_PATH } from '../tau-dir.ts';
+import { ROOK_DIR, STATE_DB_PATH } from '../rook-dir.ts';
 
-if (!fs.existsSync(TAU_DIR)) {
-    fs.mkdirSync(TAU_DIR, { recursive: true });
+if (!fs.existsSync(ROOK_DIR)) {
+    fs.mkdirSync(ROOK_DIR, { recursive: true });
 }
 
 export const db = new Database(STATE_DB_PATH);

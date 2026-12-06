@@ -33,7 +33,7 @@ export class CliGateway implements GatewayAdapter {
         });
         this.attachPermissionGate(agent);
 
-        console.log(bold("taucode") + dim(`  (model: ${agent.getModel()})`));
+        console.log(bold("Rook") + dim(`  (model: ${agent.getModel()})`));
         console.log(
             dim("  /model           list subscriptions + models") + "\n" +
             dim("  /auth            log in to a provider") + "\n" +
@@ -92,7 +92,7 @@ export class CliGateway implements GatewayAdapter {
                         }
                     }
                 });
-                console.log(`\n${green("taucode")} ${result.reply}`);
+                console.log(`\n${green("rook")} ${result.reply}`);
             } catch (error) {
                 console.error(yellow("Error:"), error);
             }
@@ -116,7 +116,7 @@ export class CliGateway implements GatewayAdapter {
         console.log("");
         for (const p of PROVIDERS) {
             const usable = isProviderUsable(p.id);
-            const status = usable ? green("logged in") : dim("not logged in — run `taucode auth`");
+            const status = usable ? green("logged in") : dim("not logged in — run `rook auth`");
             console.log(`${bold(p.label)}  ${status}`);
 
             for (const model of p.models) {
@@ -137,7 +137,7 @@ export class CliGateway implements GatewayAdapter {
             return;
         }
         if (!choice.usable) {
-            console.log(yellow(`${choice.provider} isn't logged in yet — run \`taucode auth\` first.`));
+            console.log(yellow(`${choice.provider} isn't logged in yet — run \`rook auth\` first.`));
             return;
         }
 

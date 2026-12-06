@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tau-Code Dashboard</title>
+    <title>Rook Dashboard</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
@@ -14,8 +14,8 @@
         <!-- LEFT SIDEBAR -->
         <nav id="sidebar" class="sidebar">
             <div class="logo">
-                <div class="logo-icon">τ</div>
-                <h1>Tau-Code</h1>
+                <div class="logo-icon"><svg viewBox="0 0 64 64" width="16" height="16" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 6H22V12H28V6H36V12H42V6H50V21.5Q50 24 47.5 24H16.5Q14 24 14 21.5Z"/><rect x="18" y="24" width="28" height="6" rx="3"/><path d="M22.5 30Q21.5 42 18.5 50H45.5Q42.5 42 41.5 30"/><rect x="15" y="50" width="34" height="5" rx="2.5"/><rect x="11" y="55" width="42" height="5.5" rx="2.75"/></svg></div>
+                <h1>Rook</h1>
             </div>
             <div class="nav-label">Workspace</div>
             <ul class="nav-tabs">
@@ -33,7 +33,7 @@
                 <li class="nav-item" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</li>
             </ul>
             <div class="sidebar-foot">
-                <span id="sidebar-meta">tau</span>
+                <span id="sidebar-meta">Rook</span>
                 <button class="theme-toggle" id="theme-toggle" type="button">theme</button>
             </div>
         </nav>
@@ -61,7 +61,7 @@
             <div class="messages" id="messages">
                 <div class="message system">
                     <div class="message-content">
-                        <p>Welcome to the Tau-Code Dashboard.</p>
+                        <p>Welcome to the Rook Dashboard.</p>
                     </div>
                 </div>
             </div>
@@ -69,7 +69,7 @@
             <div class="input-area">
                 <form id="chat-form">
                     <div class="input-wrapper">
-                        <textarea id="message-input" placeholder="Message Tau-Code..." rows="1" required autofocus></textarea>
+                        <textarea id="message-input" placeholder="Message Rook..." rows="1" required autofocus></textarea>
                         <button type="submit" id="send-btn" class="send-button" disabled>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -86,7 +86,7 @@
     <div id="approval-modal" class="modal hidden">
         <div class="modal-content">
             <h3 class="modal-title warning">Approval Required</h3>
-            <p id="approval-message">Tau-Code wants to execute an action.</p>
+            <p id="approval-message">Rook wants to execute an action.</p>
             <div class="modal-actions">
                 <button id="btn-deny" class="btn btn-secondary">Deny</button>
                 <button id="btn-approve" class="btn btn-primary">Approve</button>

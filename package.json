@@ -1,28 +1,64 @@
 {
-  "name": "taucode",
-  "module": "src/cli/index.ts",
+  "name": "rook-code",
+  "version": "0.1.0",
+  "description": "A local coding agent with persistent, project-scoped memory, sandboxed tools and a live dashboard.",
+  "keywords": [
+    "coding-agent",
+    "ai",
+    "cli",
+    "llm",
+    "memory",
+    "sandbox",
+    "bun",
+    "rook"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Saikat-D023/tau-code.git"
+  },
+  "homepage": "https://taucode.saikatd.cc/",
+  "bugs": {
+    "url": "https://github.com/Saikat-D023/tau-code/issues"
+  },
   "type": "module",
-  "private": true,
   "bin": {
-    "taucode": "src/cli/index.ts"
+    "rook": "src/cli/index.ts"
   },
-  "devDependencies": {
-    "@types/bun": "^1.3.14"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
+  "files": [
+    "src/",
+    "!src/**/*.test.ts",
+    "static/",
+    ".sandcastle/Dockerfile",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "bun": ">=1.1"
   },
   "scripts": {
     "start": "bun run src/cli/index.ts",
     "auth": "bun run src/cli/index.ts auth",
     "dashboard": "bun run src/cli/index.ts",
-    "eval": "bun test src/evals/deterministic/",
-    "eval:judge": "bun run src/evals/judge/judge.ts",
+    "eval": "bun run src/evals/run.ts --no-judge",
+    "eval:judge": "bun run src/evals/run.ts",
     "eval:gate": "bun run src/evals/gate.ts",
-    "trace": "echo 'Trace viewer: open .tau/traces/ in your JSONL viewer'"
+    "trace": "echo 'Trace viewer: open .rook/traces/ in your JSONL viewer'",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "bun test",
+    "sandbox:build": "bun run src/cli/index.ts sandbox build"
   },
   "dependencies": {
+    "@ai-hero/sandcastle": "0.19.0",
     "hono": "^4.13.1",
     "typebox": "^1.3.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/bun": "^1.3.14",
+    "eslint": "^10.16.0",
+    "typescript-eslint": "^8.74.0",
+    "typescript": "^5"
   }
 }

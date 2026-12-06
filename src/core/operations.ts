@@ -21,7 +21,9 @@ export class LocalOperations implements Operations {
 
     private resolveAndValidatePath(targetPath: string): string {
         const resolvedPath = path.resolve(this.workspaceDir, targetPath);
-        if (!resolvedPath.startsWith(this.workspaceDir)) {
+        // path.relative, not startsWith: "/proj-evil" starts with "/proj" but is outside it.
+        const rel = path.relative(this.workspaceDir, resolvedPath);
+        if (rel === ".." || rel.startsWith(".." + path.sep) || path.isAbsolute(rel)) {
             throw new Error(`Access denied: Path ${targetPath} is outside the workspace directory.`);
         }
         return resolvedPath;
@@ -42,7 +44,9 @@ export class LocalOperations implements Operations {
     public async editFile(targetPath: string, find: string, replace: string): Promise<string> {
         const safePath = this.resolveAndValidatePath(targetPath);
         const content = await fs.readFile(safePath, "utf-8");
-        const newContent = content.replace(find, replace);
+        if (!content.includes(find)) throw new Error(`Text to replace was not found in ${targetPath}.`);
+        // A replacer function, so `$&`, `$1` and `$$` in the new text stay literal.
+        const newContent = content.replace(find, () => replace);
         await fs.writeFile(safePath, newContent, "utf-8");
         return `[Local] Edited ${targetPath}`;
     }
@@ -54,11 +58,12 @@ export class LocalOperations implements Operations {
             if (stdout) output += `stdout:\n${stdout}\n`;
             if (stderr) output += `stderr:\n${stderr}\n`;
             return output || `[Local] Command executed successfully with no output.`;
-        } catch (error: any) {
+        } catch (error) {
+            const e = error as { stdout?: string; stderr?: string };
             let output = `[Local Error] Command failed:\n`;
-            if (error.stdout) output += `stdout:\n${error.stdout}\n`;
-            if (error.stderr) output += `stderr:\n${error.stderr}\n`;
-            return output || error.message;
+            if (e.stdout) output += `stdout:\n${e.stdout}\n`;
+            if (e.stderr) output += `stderr:\n${e.stderr}\n`;
+            return output;
         }
     }
 }

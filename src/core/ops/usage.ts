@@ -1,11 +1,11 @@
 /**
- * usage.ts — Append-only cost ledger at .tau/usage.jsonl.
+ * usage.ts — Append-only cost ledger at .rook/usage.jsonl.
  * 
  * Each line records one LLM call with model, token counts, cost estimate, and turn ID.
  * Provides aggregation methods for the dashboard.
  */
 
-import { USAGE_PATH } from "../tau-dir.ts";
+import { USAGE_PATH } from "../rook-dir.ts";
 import { getCost } from "./rates.ts";
 import * as fs from "node:fs";
 

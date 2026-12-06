@@ -1,6 +1,6 @@
 # OAuth-first provider auth (OpenAI)
 
-`ModelClient` has one implementation per provider (`OpenAIClient`, `ClaudeClient`), each provider free to authenticate however fits it best. For OpenAI, that's a browser-based OAuth login against ChatGPT/Codex's own login flow — not a custom-built auth server, and not shelling out to the provider's own CLI. Control always returns to the taucode CLI; taucode is the single agent shell, providers are swapped-in backends. A plain `OPENAI_API_KEY` env var is kept as a secondary/dev path.
+`ModelClient` has one implementation per provider (`OpenAIClient`, `ClaudeClient`), each provider free to authenticate however fits it best. For OpenAI, that's a browser-based OAuth login against ChatGPT/Codex's own login flow — not a custom-built auth server, and not shelling out to the provider's own CLI. Control always returns to the Rook CLI; Rook is the single agent shell, providers are swapped-in backends. A plain `OPENAI_API_KEY` env var is kept as a secondary/dev path.
 
 We considered API-key-only auth (simpler, and every value is officially documented). We rejected it for OpenAI because "bring your own ChatGPT/Codex subscription" was the explicit pitch, and a Plus subscription doesn't grant a developer API key on its own.
 

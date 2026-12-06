@@ -1,13 +1,13 @@
 /**
  * skills.ts — Procedural memory / Skills System.
  * 
- * Skills are markdown instruction files stored in .tau/skills/<name>/SKILL.md.
+ * Skills are markdown instruction files stored in .rook/skills/<name>/SKILL.md.
  * Each has YAML frontmatter with name, description, and trigger keywords.
  * The SkillRegistry scans the directory, matches skills by keyword relevance,
  * and returns the top-K contents for injection into working memory.
  */
 
-import { SKILLS_DIR } from "../tau-dir.ts";
+import { SKILLS_DIR } from "../rook-dir.ts";
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -63,7 +63,7 @@ export class SkillRegistry {
     private scanned = false;
 
     /**
-     * Scan .tau/skills/ for SKILL.md files. Called on startup or after new skill creation.
+     * Scan .rook/skills/ for SKILL.md files. Called on startup or after new skill creation.
      */
     scan(): SkillMetadata[] {
         this.skills = [];
@@ -146,7 +146,7 @@ export class SkillRegistry {
     }
 
     /**
-     * Create a new skill. Writes SKILL.md to .tau/skills/<name>/.
+     * Create a new skill. Writes SKILL.md to .rook/skills/<name>/.
      */
     create(name: string, description: string, triggers: string[], body: string): SkillMetadata {
         const safeName = name.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-");

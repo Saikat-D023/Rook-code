@@ -3,14 +3,14 @@ import type { Message } from "../model-client.ts";
 import { join } from "path";
 import { readFileSync, existsSync, mkdirSync } from "fs";
 import { randomUUID } from "crypto";
-import { TAU_DIR, SESSION_DB_PATH } from "../tau-dir.ts";
+import { ROOK_DIR, SESSION_DB_PATH } from "../rook-dir.ts";
 
 export class SessionStore {
     private db: Database;
 
     constructor() {
-        if (!existsSync(TAU_DIR)) {
-            mkdirSync(TAU_DIR, { recursive: true });
+        if (!existsSync(ROOK_DIR)) {
+            mkdirSync(ROOK_DIR, { recursive: true });
         }
 
         this.db = new Database(SESSION_DB_PATH, { create: true });

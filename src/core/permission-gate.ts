@@ -3,15 +3,15 @@
  *
  * `read_file` and `search_web` are exempt (see CONTEXT.md: Permission Gate).
  * Everything that mutates state — writes, edits, shell commands, memory
- * writes — asks first, since Operations now run unsandboxed on the user's
- * real machine (see docs/adr/0001).
+ * writes — asks first. Operations may run in a sandbox (docs/adr/0004), but
+ * the sandbox only limits what a command can reach; the gate decides whether it runs.
  */
 
 import * as readline from "readline/promises";
 
 export interface PermissionGate {
     /** Resolves true if the user approves, false if they deny. */
-    request(tool: string, args: Record<string, any>): Promise<boolean>;
+    request(tool: string, args: Record<string, unknown>): Promise<boolean>;
 }
 
 const EXEMPT_TOOLS = new Set(["read_file", "search_web"]);
@@ -31,10 +31,10 @@ export class CliPermissionGate implements PermissionGate {
         this.rl = rl;
     }
 
-    async request(tool: string, args: Record<string, any>): Promise<boolean> {
+    async request(tool: string, args: Record<string, unknown>): Promise<boolean> {
         const rl = this.rl ?? readline.createInterface({ input: process.stdin, output: process.stdout });
         try {
-            console.log(`\n[permission] taucode wants to run "${tool}" with: ${JSON.stringify(args)}`);
+            console.log(`\n[permission] Rook wants to run "${tool}" with: ${JSON.stringify(args)}`);
             const answer = (await rl.question("Allow? (y/N) ")).trim().toLowerCase();
             return answer === "y" || answer === "yes";
         } finally {

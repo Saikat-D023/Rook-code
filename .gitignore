@@ -33,5 +33,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # Finder (MacOS) folder config
 .DS_Store
 
-# Tau local data
+# Rook local data (.tau/ is the pre-rename folder, migrated to .rook/ on first run)
+.rook/
 .tau/
+.claude
+# Sandcastle worktrees (one per sandboxed rook session)
+.sandcastle/worktrees/

@@ -12,11 +12,13 @@ import { UsageLedger } from '../../core/ops/usage.ts';
 import { Tracer } from '../../core/ops/tracing.ts';
 import { db } from '../../core/memory/schema.ts';
 import { SkillRegistry } from '../../core/memory/skills.ts';
-import { SOUL_PATH, VERSION_PATH } from '../../core/tau-dir.ts';
+import { VERSION_PATH } from '../../core/rook-dir.ts';
+import { readEvalHistory } from '../../evals/history.ts';
 import { triageGraphDef } from '../../core/graph/triage.ts';
 import { requiresConfirmation } from '../../core/permission-gate.ts';
 import { listAuthenticatedProviders, getActiveProvider, getCredential, type ProviderId } from '../../core/auth/store.ts';
 import * as fs from 'node:fs';
+import * as path from 'node:path';
 
 /** Last `n` YYYY-MM-DD date strings, oldest first — used to build sparkline series. */
 function lastNDays(n: number): string[] {
@@ -86,24 +88,26 @@ export class DashboardGateway implements GatewayAdapter {
             let factsByDay: Record<string, number> = {};
             let episodesByDay: Record<string, number> = {};
             try {
-                facts = (db.query(`SELECT COUNT(*) as c FROM facts`).get() as any).c;
-                events = (db.query(`SELECT COUNT(*) as c FROM episodes`).get() as any).c;
+                facts = db.query<{ c: number }, []>(`SELECT COUNT(*) as c FROM facts`).get()?.c ?? 0;
+                events = db.query<{ c: number }, []>(`SELECT COUNT(*) as c FROM episodes`).get()?.c ?? 0;
 
-                const factRows = db.query(`
+                const factRows = db.query<{ day: string; c: number }, []>(`
                     SELECT date(created_at, 'unixepoch') as day, COUNT(*) as c
                     FROM facts GROUP BY day
-                `).all() as any[];
+                `).all();
                 factsByDay = Object.fromEntries(factRows.map(r => [r.day, r.c]));
 
-                const epRows = db.query(`
+                const epRows = db.query<{ day: string; c: number }, []>(`
                     SELECT date(created_at, 'unixepoch') as day, COUNT(*) as c
                     FROM episodes GROUP BY day
-                `).all() as any[];
+                `).all();
                 episodesByDay = Object.fromEntries(epRows.map(r => [r.day, r.c]));
-            } catch {}
+            } catch (err) {
+                console.warn('[Dashboard] overview: memory stats unavailable:', err);
+            }
 
             // Sessions active per day, from the session store's turn timestamps.
-            let sessionsByDay: Record<string, number> = {};
+            const sessionsByDay: Record<string, number> = {};
             try {
                 const sessions = agent.store.listSessions(200);
                 for (const s of sessions) {
@@ -111,10 +115,12 @@ export class DashboardGateway implements GatewayAdapter {
                     if (!day) continue;
                     sessionsByDay[day] = (sessionsByDay[day] || 0) + 1;
                 }
-            } catch {}
+            } catch (err) {
+                console.warn('[Dashboard] overview: session stats unavailable:', err);
+            }
 
             // Retrieval Gate hit rate per day, from trace files.
-            let gateRateByDay: Record<string, number> = {};
+            const gateRateByDay: Record<string, number> = {};
             for (const day of days) {
                 try {
                     const events = this.tracer.readDate(day);
@@ -136,7 +142,7 @@ export class DashboardGateway implements GatewayAdapter {
             const gateHitRate = gateTotal > 0 ? Math.round((gateStats.retrieved / gateTotal) * 100) : 0;
 
             let activeSessions = 0;
-            try { activeSessions = agent.store.listSessions(1000).length; } catch {}
+            try { activeSessions = agent.store.listSessions(1000).length; } catch (err) { console.warn('[Dashboard] overview: session count unavailable:', err); }
 
             return c.json({
                 spent: usageTotals.totalCost.toFixed(4),
@@ -268,11 +274,13 @@ export class DashboardGateway implements GatewayAdapter {
             let version = "unknown";
             try {
                 if (fs.existsSync(VERSION_PATH)) version = fs.readFileSync(VERSION_PATH, "utf-8").trim();
-            } catch {}
+            } catch (err) {
+                console.warn('[Dashboard] ops: version unreadable:', err);
+            }
 
             return c.json({
                 releaseGate: `v${version}`,
-                evalHistory: [], // TODO read from an eval log
+                evalHistory: readEvalHistory(),
                 slowestTurns: []
             });
         });
@@ -292,14 +300,14 @@ export class DashboardGateway implements GatewayAdapter {
             }
             
             try {
-                const results = db.query(query).all();
+                const results = db.query<Record<string, unknown>, []>(query).all();
                 if (results.length === 0) return c.json({ columns: [], rows: [] });
                 
                 const columns = Object.keys(results[0] as object);
-                const rows = results.map((r: any) => columns.map(col => r[col]));
+                const rows = results.map(r => columns.map(col => r[col]));
                 return c.json({ columns, rows });
-            } catch (err: any) {
-                return c.json({ error: err.message }, 400);
+            } catch (err) {
+                return c.json({ error: err instanceof Error ? err.message : String(err) }, 400);
             }
         });
 
@@ -307,12 +315,13 @@ export class DashboardGateway implements GatewayAdapter {
         this.app.get('/api/graph', (c) => {
             return c.json({
                 nodes: triageGraphDef.nodes.map(n => ({ id: n.name, label: n.name })),
-                edges: triageGraphDef.edges.map((e: any) => ({ from: e.from, to: e.to }))
+                edges: triageGraphDef.edges.map(e => ({ from: e.from, to: e.to }))
             });
         });
 
         // Serve any static files from the 'static' folder
-        this.app.get('*', serveStatic({ root: './static' }));
+        // Resolved from this file, not the cwd: when installed from npm, rook runs in the user's project folder.
+        this.app.get('*', serveStatic({ root: path.join(import.meta.dir, '..', '..', '..', 'static') }));
 
         this.server = Bun.serve({ port: 7777, fetch: this.app.fetch });
         console.log('Dashboard running on http://localhost:7777');

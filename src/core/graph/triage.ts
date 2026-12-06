@@ -1,7 +1,7 @@
 /**
  * triage.ts — Default Triage Graph Workflow.
  * 
- * Enabled by TAU_GRAPH_WORKFLOWS=1.
+ * Enabled by ROOK_GRAPH_WORKFLOWS=1.
  * 1. classify (cheap model)
  * 2. route:
  *    - if greeting: quick_reply -> END
@@ -20,7 +20,7 @@ let tauAgent: Agent | null = null;
 
 export function initTriageGraph(agentInstance: Agent) {
     tauAgent = agentInstance;
-    client = resolveModelClient(process.env.TAU_GATE_MODEL);
+    client = resolveModelClient(process.env.ROOK_GATE_MODEL);
 }
 
 export const triageGraphDef: GraphDefinition = {
@@ -71,7 +71,7 @@ Reply with ONLY the category name.`;
             execute: async (ctx) => {
                 if (!tauAgent) throw new Error("Triage graph not initialized");
                 
-                // Route through the standard tau agent
+                // Route through the standard Rook agent
                 const res = await tauAgent.processTurn(ctx.input, {
                     sessionId: ctx.sessionId,
                     source: ctx.source as any,
